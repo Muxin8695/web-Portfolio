@@ -14,17 +14,40 @@
             font-size: 4.5vh;
             user-select: none;
         }
+
+        #wins {
+            text-align: center;
+            font-size: 32px;
+            font-weight: 700;
+            font-family: monospace;
+
+        }
     </style>
 </head>
 
 <body>
-    <button onclick="AddEmoji()">Добавить</button>
-    <button onclick="DeleteEmoji()">Удалить</button>
-    <br>
+    <div id="wins">Wins: 0</div>
     <div id="tower" onclick="AddEmoji()"></div>
     <script>
+        /*
+           план
+           1. выигрыш / проигрыш
+                 - ограничить кол-во эмоджи (+)
+                 - Счетчик Побед (+)
+                 - Счетчик Времени ()
+                 
+                 
+        */
+
         let emojis = ['🔷', '🟨', '🟢']
         let tower = []
+
+
+        let wins = 0
+        let startTime = Date.now()
+
+        let currentTime = Date.now()
+
 
 
 
@@ -32,10 +55,19 @@
 
         function AddEmoji() {
             //document.body.innerHTML += emojis[Math.round(Math.random() * 2)]
-            tower.push(emojis[Math.round(Math.random() * 2)])
+            if (tower.length === 3) {
+                CheckWin()
+                // ничего не делаем
+
+            } else {
+                tower.push(emojis[Math.round(Math.random() * 2)])
+                console.log("add")
+            }
             Show()
-            console.log("add")
-            CheckWin()
+
+
+
+
         }
 
         function DeleteEmoji(event) {
@@ -54,25 +86,31 @@
                     `<div onclick="DeleteEmoji(event)">${tower[i]}</div>`
                 i--
             }
+            currentTime = Date.now()
+            console.log(currentTime)
+            
         }
 
         function CheckWin() {
-            if (tower.length >= 15) {
-                let i = 0
-                let chosenEmoji = tower[0]
-                while (i < tower[i].length) {
-                    if (tower[i] === chosenEmoji) {
-                        console.log(tower[i])
-                    } else {
-                        console.log("loser")
-                        return
 
-                    }
-                    i++
+            let i = 0
+            let chosenEmoji = tower[0]
+            while (i < tower[i].length) {
+                if (tower[i] === chosenEmoji) {
+                    console.log(tower[i])
+                } else {
+                    console.log("no win!")
+                    return
+
                 }
+                i++
+
 
             }
             console.log("win!")
+            wins++
+            console.log(wins)
+            tower = []
         }
     </script>
 </body></html>
